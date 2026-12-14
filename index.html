@@ -258,6 +258,12 @@
       border-top: 2px solid rgba(234, 88, 12, 0.72);
       border-bottom: 2px solid rgba(234, 88, 12, 0.65);
     }
+    .cal-jordan-band {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.12), rgba(59, 130, 246, 0.08));
+      border-top: 2px dashed rgba(37, 99, 235, 0.65);
+      border-bottom: 2px dashed rgba(37, 99, 235, 0.55);
+      pointer-events: none;
+    }
     .axis-prime-slot {
       background: rgba(249, 115, 22, 0.12);
       border-right: 3px solid #F97316;
@@ -509,7 +515,7 @@
             <label class="flex items-center gap-2.5 px-1.5 py-1 rounded-lg cursor-pointer hover:bg-white/5">
               <input id="chk-jordan" name="chk-jordan" type="checkbox" checked class="cal-chk accent-blue-500 w-3.5 h-3.5 cursor-pointer" data-cat="jordan" />
               <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:#3B82F6;"></span>
-              <span class="truncate">With Jordan (12:00 PM – 2:00 PM)</span>
+              <span class="truncate">With Jordan (12:00 PM – 1:00 PM M–F)</span>
             </label>
             <label class="flex items-center gap-2.5 px-1.5 py-1 rounded-lg cursor-pointer hover:bg-white/5">
               <input id="chk-daytime" name="chk-daytime" type="checkbox" checked class="cal-chk accent-emerald-500 w-3.5 h-3.5 cursor-pointer" data-cat="daytime" />
@@ -558,6 +564,7 @@
             <div class="ptprep-time-flash w-full text-center font-mono text-xs">10:00 AM – 4:00 PM</div>
             <div class="text-xs opacity-95 font-semibold">59th St Classroom · Wed DOTFIT</div>
           </div>
+          <div class="flex justify-between items-center"><span style="color: var(--ink-3);">With Jordan (M–F)</span><span class="font-mono font-bold" style="color:#2563EB;">12:00–1:00 PM</span></div>
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekday AM Prime</span><span class="font-mono font-bold" style="color:#FB923C;">6:00–9:00 AM</span></div>
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekday PM Prime</span><span class="font-mono font-bold" style="color:#FB923C;">5:00–8:00 PM</span></div>
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekly Scheduled</span><span id="sb-total-hrs" class="font-mono font-bold tabular-nums">96h</span></div>
@@ -626,60 +633,60 @@
 
     const DEFAULT_EVENTS = [
       // MONDAY (day: 0)
-      { id: "e-mon-1", day: 0, start: 12, end: 14, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "With Jordan", prime: false },
+      { id: "e-mon-0a", day: 0, start: 6, end: 8, trainer: "Ruben Coach", zone: "F1", cat: "prime", role: "AM Prime Time Prospect (Solo · Friday OFF)", prime: true },
+      { id: "e-mon-0b", day: 0, start: 9, end: 11, trainer: "Ruben Coach", zone: "F1", cat: "prime", role: "AM Prospect (Solo · 1-Hr Break 8–9 AM)", prime: true },
+      { id: "e-mon-1", day: 0, start: 12, end: 14, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Floor 2", prime: false },
       { id: "e-mon-2", day: 0, start: 15, end: 17, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "Pre-Prime Floor 2", prime: false },
-      { id: "e-mon-3", day: 0, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-mon-4", day: 0, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
       { id: "e-mon-5", day: 0, start: 17, end: 19, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-mon-6", day: 0, start: 20, end: 22, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-mon-6", day: 0, start: 20, end: 22, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-mon-7", day: 0, start: 17, end: 19, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-mon-8", day: 0, start: 20, end: 22, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-mon-8", day: 0, start: 20, end: 22, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       // TUESDAY (day: 1)
-      { id: "e-tue-1", day: 1, start: 12, end: 14, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "With Jordan", prime: false },
+      { id: "e-tue-1", day: 1, start: 12, end: 14, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Floor 2", prime: false },
       { id: "e-tue-2", day: 1, start: 15, end: 17, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "Pre-Prime Floor 2", prime: false },
-      { id: "e-tue-3", day: 1, start: 12, end: 14, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
+      { id: "e-tue-3", day: 1, start: 12, end: 14, trainer: "Anthony Parker", zone: "F1", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Lead Daytime Prospect", prime: false },
       { id: "e-tue-4", day: 1, start: 15, end: 17, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
+      { id: "e-tue-9", day: 1, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Entry Greet / Help", prime: false },
+      { id: "e-tue-10", day: 1, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
       { id: "e-tue-5", day: 1, start: 17, end: 19, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-tue-6", day: 1, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-tue-6", day: 1, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-tue-7", day: 1, start: 17, end: 19, trainer: "Zoraida Ramirez", zone: "F3", cat: "prime", role: "Prime Time Prospect (Starts Tue Dec 22)", prime: true },
-      { id: "e-tue-8", day: 1, start: 20, end: 22, trainer: "Zoraida Ramirez", zone: "F3", cat: "prime", role: "Prime Time Tidy (Starts Tue Dec 22)", prime: true },
+      { id: "e-tue-8", day: 1, start: 20, end: 22, trainer: "Zoraida Ramirez", zone: "F3", cat: "prime", role: "Prime Time Prospect (Starts Tue Dec 22)", prime: true },
       // WEDNESDAY (day: 2)
-      { id: "e-wed-1", day: 2, start: 12, end: 14, trainer: "Tristan Pardo", zone: "F2", cat: "daytime", role: "Floor 2 Tidy", prime: false },
-      { id: "e-wed-2", day: 2, start: 15, end: 17, trainer: "Tristan Pardo", zone: "F2", cat: "daytime", role: "Floor 2 Tidy", prime: false },
-      { id: "e-wed-3", day: 2, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-wed-4", day: 2, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
+      { id: "e-wed-0a", day: 2, start: 6, end: 8, trainer: "Ruben Coach", zone: "F1", cat: "prime", role: "AM Prime Time Prospect (Solo · Friday OFF)", prime: true },
+      { id: "e-wed-0b", day: 2, start: 9, end: 11, trainer: "Ruben Coach", zone: "F1", cat: "prime", role: "AM Prospect (Solo · 1-Hr Break 8–9 AM)", prime: true },
+      { id: "e-wed-1", day: 2, start: 12, end: 14, trainer: "Tristan Pardo", zone: "F2", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Floor 2 Prospect", prime: false },
+      { id: "e-wed-2", day: 2, start: 15, end: 17, trainer: "Tristan Pardo", zone: "F2", cat: "daytime", role: "Floor 2 Prospect", prime: false },
       { id: "e-wed-5", day: 2, start: 17, end: 19, trainer: "Joseph Seeley", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-wed-6", day: 2, start: 20, end: 22, trainer: "Joseph Seeley", zone: "F1", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-wed-6", day: 2, start: 20, end: 22, trainer: "Joseph Seeley", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-wed-7", day: 2, start: 17, end: 19, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-wed-8", day: 2, start: 20, end: 22, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-wed-8", day: 2, start: 20, end: 22, trainer: "Guerlin Eugene", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       // THURSDAY (day: 3)
-      { id: "e-thu-1", day: 3, start: 12, end: 14, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "With Jordan", prime: false },
+      { id: "e-thu-1", day: 3, start: 12, end: 14, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Floor 2", prime: false },
       { id: "e-thu-2", day: 3, start: 15, end: 17, trainer: "Charles Eoanidis", zone: "F2", cat: "jordan", role: "Pre-Prime Floor 2", prime: false },
-      { id: "e-thu-3", day: 3, start: 12, end: 14, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
+      { id: "e-thu-3", day: 3, start: 12, end: 14, trainer: "Anthony Parker", zone: "F1", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Lead Daytime Prospect", prime: false },
       { id: "e-thu-4", day: 3, start: 15, end: 17, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
+      { id: "e-thu-9", day: 3, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Entry Greet / Help", prime: false },
+      { id: "e-thu-10", day: 3, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
       { id: "e-thu-5", day: 3, start: 17, end: 19, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-thu-6", day: 3, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-thu-6", day: 3, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
+      { id: "e-thu-7", day: 3, start: 17, end: 19, trainer: "Zachary Guzman", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
+      { id: "e-thu-8", day: 3, start: 20, end: 22, trainer: "Zachary Guzman", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       // FRIDAY (day: 4)
-      { id: "e-fri-1", day: 4, start: 12, end: 14, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "With Jordan", prime: false },
+      { id: "e-fri-1", day: 4, start: 12, end: 14, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Floor 2", prime: false },
       { id: "e-fri-2", day: 4, start: 15, end: 17, trainer: "Shawn Sanders", zone: "F2", cat: "jordan", role: "Pre-Prime Floor 2", prime: false },
-      { id: "e-fri-3", day: 4, start: 12, end: 14, trainer: "Tristan Pardo", zone: "Entry", cat: "daytime", role: "Entry Greet / Tidy", prime: false },
-      { id: "e-fri-4", day: 4, start: 15, end: 17, trainer: "Tristan Pardo", zone: "Entry", cat: "daytime", role: "Entry Greet / Tidy", prime: false },
+      { id: "e-fri-3", day: 4, start: 12, end: 14, trainer: "Tristan Pardo", zone: "Entry", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Entry Prospect", prime: false },
+      { id: "e-fri-4", day: 4, start: 15, end: 17, trainer: "Tristan Pardo", zone: "Entry", cat: "daytime", role: "Entry Prospect", prime: false },
       { id: "e-fri-5", day: 4, start: 17, end: 19, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-fri-6", day: 4, start: 20, end: 22, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-fri-6", day: 4, start: 20, end: 22, trainer: "Jared Apper", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-fri-7", day: 4, start: 17, end: 19, trainer: "Joseph Seeley", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-fri-8", day: 4, start: 20, end: 22, trainer: "Joseph Seeley", zone: "F2", cat: "prime", role: "Prime Time Tidy", prime: true },
+      { id: "e-fri-8", day: 4, start: 20, end: 22, trainer: "Joseph Seeley", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       // SATURDAY (day: 5)
-      { id: "e-sat-1", day: 5, start: 12, end: 14, trainer: "Ruben Coach", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-sat-2", day: 5, start: 15, end: 17, trainer: "Ruben Coach", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
       { id: "e-sat-3", day: 5, start: 15, end: 17, trainer: "Zoraida Ramirez", zone: "F1", cat: "daytime", role: "Weekend Prospect (Starts Sat Dec 26)", prime: false },
-      { id: "e-sat-4", day: 5, start: 18, end: 20, trainer: "Zoraida Ramirez", zone: "F1", cat: "daytime", role: "Weekend Tidy (Starts Sat Dec 26)", prime: false },
-      { id: "e-sat-5", day: 5, start: 17, end: 19, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Evening Tidy", prime: false },
-      { id: "e-sat-6", day: 5, start: 20, end: 22, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Evening Tidy", prime: false },
-      // SUNDAY (day: 6)
-      { id: "e-sun-1", day: 6, start: 12, end: 14, trainer: "Ruben Coach", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-sun-2", day: 6, start: 15, end: 17, trainer: "Ruben Coach", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-sun-5", day: 6, start: 16, end: 18, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Evening Tidy", prime: false },
-      { id: "e-sun-6", day: 6, start: 19, end: 21, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Pre-Close Tidy (9:00 PM Close)", prime: false }
+      { id: "e-sat-4", day: 5, start: 18, end: 20, trainer: "Zoraida Ramirez", zone: "F1", cat: "daytime", role: "Weekend Prospect (Starts Sat Dec 26)", prime: false },
+      { id: "e-sat-5", day: 5, start: 16, end: 18, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Weekend Prospect", prime: false },
+      { id: "e-sat-6", day: 5, start: 19, end: 21, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Weekend Prospect", prime: false }
+      // SUNDAY (day: 6) — Open (no prospecting shifts scheduled)
     ];
 
     /* =========================================================================
@@ -1034,12 +1041,19 @@
           `;
         }).join("");
 
-        // Highlight Weekday Prime Time Bands: 6:00 AM – 9:00 AM AND 5:00 PM – 8:00 PM (Mon–Fri ONLY!)
+        // Highlight Weekday Prime Time Bands (6–9 AM & 5–8 PM) + With Jordan 12–1 PM Band (Mon–Fri ONLY!)
         const primeBandsHtml = isWeekday ? `
           <div class="cal-prime-band absolute left-0 right-0 flex items-start justify-start px-2 pt-1"
                style="top:${yFor(6)}px; height:${3 * HOUR_PX}px; z-index: 2;">
             ${di === firstWeekdayInView ? `<span class="px-1.5 py-0.5 rounded font-mono text-xs font-extrabold whitespace-nowrap" style="background: rgba(234, 88, 12, 0.88); color: #FFFFFF;">PRIME TIME · 6:00 AM – 9:00 AM (M–F)</span>` : ``}
           </div>
+          ${di === firstWeekdayInView ? `
+          <div class="pointer-events-none absolute left-0 right-0 flex items-end justify-start px-2 pb-1"
+               style="top:${yFor(11)}px; height:${HOUR_PX}px; z-index: 16;">
+            <span class="px-1.5 py-0.5 rounded font-mono text-xs font-extrabold whitespace-nowrap" style="background: #1D4ED8; color: #FFFFFF; box-shadow: 0 2px 6px rgba(29,78,216,0.28);">WITH JORDAN · 12:00–1:00 PM (M–F) ↓</span>
+          </div>` : ``}
+          <div class="cal-jordan-band absolute left-0 right-0"
+               style="top:${yFor(12)}px; height:${HOUR_PX}px; z-index: 2;"></div>
           <div class="cal-prime-band absolute left-0 right-0 flex items-end justify-start px-2 pb-1"
                style="top:${yFor(17)}px; height:${3 * HOUR_PX}px; z-index: 2;">
             ${di === firstWeekdayInView ? `<span class="px-1.5 py-0.5 rounded font-mono text-xs font-extrabold whitespace-nowrap" style="background: rgba(234, 88, 12, 0.90); color: #FFFFFF; position: relative; z-index: 18;">PRIME TIME · 5:00 PM – 8:00 PM (M–F)</span>` : ``}
