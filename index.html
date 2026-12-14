@@ -567,7 +567,7 @@
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">With Jordan (M–F)</span><span class="font-mono font-bold" style="color:#2563EB;">12:00–1:00 PM</span></div>
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekday AM Prime</span><span class="font-mono font-bold" style="color:#FB923C;">6:00–9:00 AM</span></div>
           <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekday PM Prime</span><span class="font-mono font-bold" style="color:#FB923C;">5:00–8:00 PM</span></div>
-          <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekly Scheduled</span><span id="sb-total-hrs" class="font-mono font-bold tabular-nums">96h</span></div>
+          <div class="flex justify-between items-center"><span style="color: var(--ink-3);">Weekly Scheduled</span><span id="sb-total-hrs" class="font-mono font-bold tabular-nums">92h</span></div>
           <div class="pt-2 flex flex-col gap-1.5" style="border-top: 1px solid var(--line);">
             <button id="btn-copy-sched" type="button" class="g-btn w-full py-1.5 rounded-lg text-xs font-bold cursor-pointer">Copy Weekly Schedule</button>
           </div>
@@ -648,8 +648,6 @@
       { id: "e-tue-4", day: 1, start: 15, end: 17, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
       { id: "e-tue-9", day: 1, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Entry Greet / Help", prime: false },
       { id: "e-tue-10", day: 1, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-tue-5", day: 1, start: 17, end: 19, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-tue-6", day: 1, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-tue-7", day: 1, start: 17, end: 19, trainer: "Zoraida Ramirez", zone: "F3", cat: "prime", role: "Prime Time Prospect (Starts Tue Dec 22)", prime: true },
       { id: "e-tue-8", day: 1, start: 20, end: 22, trainer: "Zoraida Ramirez", zone: "F3", cat: "prime", role: "Prime Time Prospect (Starts Tue Dec 22)", prime: true },
       // WEDNESDAY (day: 2)
@@ -668,8 +666,6 @@
       { id: "e-thu-4", day: 3, start: 15, end: 17, trainer: "Anthony Parker", zone: "F1", cat: "daytime", role: "Lead Daytime Prospect", prime: false },
       { id: "e-thu-9", day: 3, start: 12, end: 14, trainer: "Tyjuan Camp", zone: "Entry", cat: "jordan", role: "12:00–1:00 PM With Jordan (Prime Time & Needs) · 1:00–2:00 PM Entry Greet / Help", prime: false },
       { id: "e-thu-10", day: 3, start: 15, end: 17, trainer: "Tyjuan Camp", zone: "Entry", cat: "weekend", role: "Entry Greet / Help", prime: false },
-      { id: "e-thu-5", day: 3, start: 17, end: 19, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
-      { id: "e-thu-6", day: 3, start: 20, end: 22, trainer: "Collin Orton", zone: "F1", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-thu-7", day: 3, start: 17, end: 19, trainer: "Zachary Guzman", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       { id: "e-thu-8", day: 3, start: 20, end: 22, trainer: "Zachary Guzman", zone: "F2", cat: "prime", role: "Prime Time Prospect", prime: true },
       // FRIDAY (day: 4)
@@ -685,8 +681,10 @@
       { id: "e-sat-3", day: 5, start: 15, end: 17, trainer: "Zoraida Ramirez", zone: "F1", cat: "daytime", role: "Weekend Prospect (Starts Sat Dec 26)", prime: false },
       { id: "e-sat-4", day: 5, start: 18, end: 20, trainer: "Zoraida Ramirez", zone: "F1", cat: "daytime", role: "Weekend Prospect (Starts Sat Dec 26)", prime: false },
       { id: "e-sat-5", day: 5, start: 16, end: 18, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Weekend Prospect", prime: false },
-      { id: "e-sat-6", day: 5, start: 19, end: 21, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Weekend Prospect", prime: false }
-      // SUNDAY (day: 6) — Open (no prospecting shifts scheduled)
+      { id: "e-sat-6", day: 5, start: 19, end: 21, trainer: "Zachary Guzman", zone: "F2", cat: "weekend", role: "Weekend Prospect", prime: false },
+      // SUNDAY (day: 6)
+      { id: "e-sun-1", day: 6, start: 9, end: 11, trainer: "Camryn Orton", zone: "F1", cat: "weekend", role: "Weekend Daytime Prospect", prime: false },
+      { id: "e-sun-2", day: 6, start: 12, end: 14, trainer: "Camryn Orton", zone: "F1", cat: "weekend", role: "Weekend Daytime Prospect (1-Hr Break 11 AM–12 PM)", prime: false }
     ];
 
     /* =========================================================================
@@ -710,7 +708,7 @@
       "Jared Apper":      { hex: "#F97316", darkBg: "rgba(116, 38, 10, 0.92)",  darkBd: "rgba(251, 146, 60, 0.78)", darkTxt: "#FFFFFF", darkSub: "#FED7AA", lightBg: "#7C2D12", lightBd: "#EA580C", lightTxt: "#FFFFFF", lightSub: "#FED7AA" }, // Burnt Lava Orange
       "Guerlin Eugene":   { hex: "#06B6D4", darkBg: "rgba(10, 70, 90, 0.92)",   darkBd: "rgba(34, 211, 238, 0.78)", darkTxt: "#FFFFFF", darkSub: "#A5F3FC", lightBg: "#155E75", lightBd: "#0891B2", lightTxt: "#FFFFFF", lightSub: "#CFFAFE" }, // Deep Ocean Cyan
       "Joseph Seeley":    { hex: "#EAB308", darkBg: "rgba(96, 60, 6, 0.92)",    darkBd: "rgba(250, 204, 21, 0.80)", darkTxt: "#FFFFFF", darkSub: "#FEF08A", lightBg: "#713F12", lightBd: "#CA8A04", lightTxt: "#FFFFFF", lightSub: "#FEF08A" }, // Burnished Dark Gold
-      "Collin Orton":     { hex: "#EF4444", darkBg: "rgba(112, 16, 22, 0.92)",  darkBd: "rgba(248, 113, 113, 0.78)", darkTxt: "#FFFFFF", darkSub: "#FECACA", lightBg: "#7F1D1D", lightBd: "#DC2626", lightTxt: "#FFFFFF", lightSub: "#FECACA" }, // Deep Blood Crimson
+      "Camryn Orton":     { hex: "#EF4444", darkBg: "rgba(112, 16, 22, 0.92)",  darkBd: "rgba(248, 113, 113, 0.78)", darkTxt: "#FFFFFF", darkSub: "#FECACA", lightBg: "#7F1D1D", lightBd: "#DC2626", lightTxt: "#FFFFFF", lightSub: "#FECACA" }, // Deep Blood Crimson
       "Zoraida Ramirez":  { hex: "#EC4899", darkBg: "rgba(108, 16, 64, 0.92)",  darkBd: "rgba(244, 114, 182, 0.78)", darkTxt: "#FFFFFF", darkSub: "#FBCFE8", lightBg: "#831843", lightBd: "#DB2777", lightTxt: "#FFFFFF", lightSub: "#FBCFE8" }, // Deep Velvet Magenta
       "Shawn Sanders":    { hex: "#3B82F6", darkBg: "rgba(20, 46, 112, 0.92)",  darkBd: "rgba(96, 165, 250, 0.78)", darkTxt: "#FFFFFF", darkSub: "#BFDBFE", lightBg: "#1E3A8A", lightBd: "#2563EB", lightTxt: "#FFFFFF", lightSub: "#DBEAFE" }, // Deep Navy Cobalt
       "Charles Eoanidis": { hex: "#6366F1", darkBg: "rgba(40, 34, 112, 0.92)",  darkBd: "rgba(129, 140, 248, 0.78)", darkTxt: "#FFFFFF", darkSub: "#C7D2FE", lightBg: "#312E81", lightBd: "#4F46E5", lightTxt: "#FFFFFF", lightSub: "#E0E7FF" }, // Midnight Indigo
